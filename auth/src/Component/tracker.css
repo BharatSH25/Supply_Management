@@ -1,0 +1,246 @@
+
+.tracker-step {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.tracker-circle {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.circle-bg {
+  fill: none;
+  stroke: #333;
+  stroke-width: 8;
+}
+
+.circle-progress {
+  fill: none;
+  stroke-width: 8;
+  stroke-dasharray: 282; 
+  transition: stroke-dashoffset 1.5s linear, stroke 0.3s;
+}
+
+.step-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-weight: bold;
+}
+
+.tracker-connector {
+  height: 4px;
+  width: 80px;
+  background: #333;
+  transition: background 0.5s;
+}
+
+.step-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-weight: bold;
+}
+
+.tracker-connector {
+  height: 4px;
+  width: 80px;
+  background: #333;
+  transition: background 0.5s;
+}
+
+.tracker-connector--active {
+  background: #00d4aa;
+  box-shadow: 0 0 10px rgba(0,212,170,0.6);
+}
+
+
+
+.tracker-main-layout {
+  display: flex;
+  flex-direction: column;
+  height: 90%;
+  justify-content: center;
+  align-items: center;
+}
+
+.tracker-content-layout {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+}
+
+/* Main tracker area */
+.tracker-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.tracker-title {
+  font-size: 50px;
+  font-weight: 900;
+  color: #00d4aa;
+  margin-bottom: 20px;
+
+  margin-bottom: 40px;
+}
+
+.tracker-input-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.tracker-input {
+  padding: 30px 14px;
+  border: 1px solid #333;
+  border-radius: 6px;
+  font-size: 18px;
+  height: 45px;
+  width: 330px;
+  background-color: #1e1e1e;
+  color: #ffffff;
+  margin-right: 10px;
+}
+
+.tracker-input:focus {
+  outline: none;
+  border-color: #292a2b;
+  box-shadow: 0 0 4px rgba(76, 139, 245, 0.5);
+}
+
+.tracker-button {
+  padding: 12px 48px;
+  background-color: teal;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  
+}
+
+.tracker-button:hover {
+  background-color: teal;
+}
+
+.tracker-hint {
+  font-size: 16px;
+  color: #ffffff;
+  animation: blinkBox 1.2s infinite;
+}
+
+@keyframes blinkBox {
+  0%, 100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.tracker-progress-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.tracker-steps {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.tracker-step {
+  width: 230px;
+  height:230px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 600;
+  color: #ffffff;
+  z-index: 2;
+  position: relative;
+  transition: background-color .35s ease, border-color .35s ease, transform .2s ease, box-shadow .35s ease;
+}
+
+.tracker-connector {
+  height: 4px;
+  width: 80px;
+  background-color: #444;
+  position: relative;
+  transition: background-color 0.5s ease;
+}
+
+.tracker-connector--active {
+  background-color: #00d4aa;
+  box-shadow: 0 0 8px rgba(0, 212, 170, 0.4);
+}
+
+/* states */
+.tracker-step--pending {
+  background-color: #121212;
+  border: 2px solid #444;
+}
+
+.tracker-step--current {
+  background: linear-gradient(145deg, #00d4aa 0%, #00b395 100%);
+  border: 2px solid #00d4aa;
+  box-shadow: 0 0 0 6px rgba(0, 212, 170, 0.15);
+  animation: trackerPulse 1.2s infinite;
+}
+
+.tracker-step--done {
+  background-color: #00d4aa;
+  border: 2px solid #00d4aa;
+}
+
+@keyframes trackerPulse {
+  0%, 100% { 
+    transform: scale(1); 
+    box-shadow: 0 0 0 6px rgba(0,212,170,.15); 
+  }
+  50% { 
+    transform: scale(1.03); 
+    box-shadow: 0 0 0 9px rgba(0,212,170,.10); 
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .tracker-steps {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .tracker-connector {
+    width: 4px;
+    height: 40px;
+  }
+  
+  .tracker-step {
+    width: 100px;
+    height: 100px;
+    font-size: 16px;
+  }
+  
+  .tracker-title {
+    font-size: 36px;
+  }
+}

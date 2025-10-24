@@ -1,0 +1,80 @@
+
+.register-header {
+  background: linear-gradient(
+    90deg,
+    #005f66,
+    #0089b3
+  ); /* नीले शेड का ग्रेडिएंट */
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* Changed from space-between */
+  border-bottom: 3px solid #f39c12; /* नारंगी underline */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 2;
+  flex-wrap: wrap;
+}
+ 
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+ 
+.logo-img {
+  height: 40px;
+  width: 40px;
+}
+ 
+.header-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+ 
+.form-header {
+  text-align: center;
+  margin-bottom: 20px;
+  color: black;
+}
+ 
+.register-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh; /* 100% of the viewport height */
+  width: 100vw; /* 100% of the viewport width */
+  background-color: #f0f2f5;
+}
+ 
+/* RegisterPage.css */
+ 
+/* Position the download button nicely below the form */
+.download-button-container {
+  margin-top: 30px;
+  display: flex;
+  justify-content: initial;
+  position: absolute;
+  top: 50px; /* distance from top */
+  right: 20px;
+}
+ 
+.download-button {
+  background: none;        /* remove default background */
+  border: none;             /* remove border */
+  padding: 0;               /* remove default padding */
+  cursor: pointer;          /* show pointer on hover */
+  color: black;            /* keep icon color */
+  display: flex;             /* optional: center icon */
+  align-items: center;       /* optional */
+  justify-content: center;   /* optional */
+}
+
+ 
+.download-button:hover {
+  background-color: #ccc;
+}
+ 
+ 

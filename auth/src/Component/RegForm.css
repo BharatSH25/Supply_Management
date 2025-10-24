@@ -1,0 +1,466 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  max-height: 85vh; /* 90% of screen height */
+  overflow-y: auto;
+  color: #000;
+  line-height: 1.4;
+ 
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* margin-bottom: 20px;
+  padding-bottom: 15px; */
+}
+/* Custom Alert Styles */
+.custom-alert-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+.custom-alert {
+  background-color: white;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  text-align: center;
+  animation: slideUp 0.4s ease;
+  padding: 30px;
+}
+
+.custom-alert-icon {
+  font-size: 60px;
+  color: #27ae60;
+  margin-bottom: 20px;
+  animation: scaleIn 0.5s ease;
+}
+
+.custom-alert h3 {
+  margin: 0 0 15px 0;
+  color: #2c3e50;
+  font-size: 24px;
+}
+
+.custom-alert p {
+  margin: 0 0 25px 0;
+  color: #7f8c8d;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.custom-alert strong {
+  color: #e74c3c;
+}
+
+.custom-alert-btn {
+  background: linear-gradient(to right, #27ae60, #219653);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  min-width: 120px;
+}
+
+.custom-alert-btn:hover {
+  background: linear-gradient(to right, #219653, #27ae60);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+.upload-box {
+  width: 120px;
+  height: 120px;
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 12px;
+  color: #666;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.upload-box img {
+  max-width: 100%;
+  max-height: 100%;
+  display: none;
+  object-fit: contain;
+}
+
+.upload-box span {
+  position: absolute;
+}
+
+.logo-left {
+  display: flex;
+  align-items: center;
+}
+
+.logo-left .circle {
+  width: 60px;
+  height: 60px;
+  border: 3px solid #d4a574;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  font-size: 24px;
+  font-weight: bold;
+  color: #d4a574;
+}
+
+.logo-text {
+  font-size: 12px;
+  color: #d4a574;
+  text-transform: uppercase;
+}
+
+.logo-right {
+  text-align: right;
+}
+
+.subtitle {
+  font-size: 10px;
+  color: #666;
+}
+
+.form-title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 20px 0;
+  border: 2px solid #333;
+  padding: 10px;
+}
+
+.section {
+  margin: 25px 0;
+}
+
+.section-title {
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 15px;
+  
+  color: #333;
+  text-transform: uppercase;
+}
+
+.section-title2 {
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 15px;
+  color: #333;
+  text-transform: uppercase;
+  text-align: center;
+  
+  margin-top: 20%;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+  align-items: flex-end;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.form-group.full-width {
+  flex: 100%;
+}
+
+label {
+  font-size: 14px;
+  color: #000;
+  min-width: fit-content;
+  margin-top: 1%;
+}
+
+.container input[type='text'],
+.container input[type='email'],
+.container input[type='tel'],
+.container input[type='date'],
+.container select,
+.container textarea {
+  border: none;
+  border-bottom: 1px dotted #333;
+  padding: 6px 6px 0px 6px;
+  font-size: 14px;
+  background: transparent;
+  flex: 1;
+  outline: none;
+  resize: vertical;
+  min-height: 30px;
+}
+
+.container textarea {
+  border: 1px solid #333;
+  padding: 8px;
+  resize: vertical;
+  min-height: 40px;
+}
+
+.address-section {
+  margin-left: 20px;
+}
+
+/* Updated Signature Box Styling */
+.signature-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: auto;
+  width: 120px;
+}
+
+.signature-box {
+  width: 120px;
+  height: 120px;
+  border: 1px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  margin-bottom: 5px;
+}
+
+.signature-container label {
+  font-size: 12px;
+  color: #000;
+  font-weight: normal;
+  min-width: unset;
+}
+
+.owner-section {
+  padding: 15px;
+  margin: 10px 0;
+}
+
+.owner-section h4 {
+  margin-bottom: -60px;
+  color: #333;
+}
+
+.table-section {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  font-size: 11px;
+}
+
+th,
+td {
+  border: 1px solid #333;
+  padding: 8px;
+  font-size: 14px;
+  vertical-align: top;
+}
+
+th {
+  background-color: #f0f0f0;
+  font-weight: bold;
+  text-align: center;
+}
+
+.requirements-table {
+  font-size: 14px;
+}
+
+.requirements-table th {
+  background-color: #e8e8e8;
+  text-align: center;
+  font-weight: bold;
+}
+
+.center-header {
+  background-color: #d0d0d0;
+  font-weight: bold;
+  text-align: center;
+}
+
+.declaration {
+  margin: 30px 0;
+  padding: 15px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.signature-section {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40px;
+  /* padding-top: 20px; */
+}
+
+.signature-field {
+  /* text-align: center; */
+  min-width: 200px;
+}
+
+.checkbox-group {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.radio-group {
+  display: flex; /* विकल्पों को एक लाइन में लाने के लिए */
+  align-items: center; /* सभी विकल्पों को वर्टिकली सेंटर में करने के लिए */
+  gap: 15px; /* विकल्पों के बीच में स्पेस देने के लिए */
+  flex-wrap: wrap; /* अगर स्क्रीन छोटी हो तो विकल्प नीचे आ जाएंगे */
+}
+
+.radio-option {
+  display: flex; /* हर रेडियो बटन और उसके लेबल को एक साथ रखने के लिए */
+  align-items: center; /* बटन और टेक्स्ट को सेंटर में अलाइन करने के लिए */
+  gap: 5px; /* रेडियो बटन और टेक्स्ट के बीच थोड़ी जगह देने के लिए */
+}
+
+@media print {
+  body {
+    padding: 0;
+  }
+  .container {
+    box-shadow: none;
+  }
+}
+
+.dotted-line {
+  border-bottom: 1px dotted #333;
+  flex: 1;
+  margin: 0 5px;
+}
+
+/* Validation styles */
+.error {
+  color: #ff0000;
+  font-size: 11px;
+  position: absolute;
+  bottom: -16px;
+  left: 0;
+  white-space: nowrap;
+}
+
+input.invalid,
+select.invalid,
+textarea.invalid {
+  border-color: #ff0000;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.signature-container .upload-box {
+  width: 120px;
+  height: 120px;
+  border: 1px dashed #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  font-size: 12px;
+  color: #666;
+}
+
+.signature-container .upload-box img {
+  max-width: 100%;
+  max-height: 100%;
+  display: none;
+  object-fit: contain;
+}
+
+.loading {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-left: 5px;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.success-message {
+  background-color: #dff2d8;
+  color: #4f8a10;
+  padding: 10px;
+  margin: 20px 0;
+  border-radius: 5px;
+  text-align: center;
+  display: none;
+}
+.submit-btn2-container {
+  margin-top: 7%;
+}
+
+.submit-btn2 {
+  background-color: #d4a574;
+  
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 20px auto;
+  display: block;
+  border-radius: 5px;
+}
+
+.submit-btn2:hover {
+  background-color: #c69566;
+}

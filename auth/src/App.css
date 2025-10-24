@@ -1,0 +1,44 @@
+/* Reset */
+
+ @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+   font-family: 'Manrope', "Helvetica Neue", Helvetica, Arial, sans-serif;
+  
+}
+
+/* Root app */
+.App {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  /* border:1px solid yellow */
+}
+
+/* Layout below TopNav */
+.layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Sidebar */
+/* .layout .sidebar {
+  width: 250px;
+  background: #1e293b;
+  color: white;
+  padding: 1rem;
+  flex-shrink: 0;
+} */
+
+/* Content */
+.layout .content {
+  flex: 1;
+
+  /* overflow-y: auto;    */
+  
+}
